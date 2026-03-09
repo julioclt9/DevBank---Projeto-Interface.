@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Banco App</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="iphone">
+
+<div class="dynamic-island"></div>
+
+<div class="volume-up"></div>
+<div class="volume-down"></div>
+<div class="power"></div>
+
+<div class="screen">
+
+<div class="container">
+
+<header>
+
+<div class="profile">
+<img src="ftperfil.jpg" class="profile-img">
+<span>Olá, Julio</span>
+</div>
+
+<div class="top-icons">
+
+<div class="top-icon">
+<img src="add.png">
+</div>
+
+<div class="top-icon">
+<img src="ajd.png">
+</div>
+
+</div>
+
+</header>
+
+
+
+<section class="actions">
+
+<div class="action" onclick="openPix()">
+<div class="icon"></div>
+<span>Pix</span>
+</div>
+
+<div class="action">
+<div class="icon"></div>
+<span>Pagar</span>
+</div>
+
+<div class="action">
+<div class="icon"></div>
+<span>Depositar</span>
+</div>
+
+<div class="action">
+<div class="icon"></div>
+<span>Enviar</span>
+</div>
+
+</section>
+
+
+
+<section class="novidade glass">
+
+<div class="megafone">📣</div>
+
+<div>
+<strong>Novidade</strong>
+<p>Conheça a nova ferramenta de controle de gastos</p>
+</div>
+
+</section>
+
+
+
+<section class="card-area">
+
+<div class="credit-card">
+
+<div class="card-reflex"></div>
+
+<div class="card-chip"></div>
+
+<div class="card-number">
+•••• •••• •••• 1234
+</div>
+
+<div class="card-name">
+JULIO VINICIOS
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="credit-info glass">
+
+<div class="credit-header">
+
+<div class="credit-title">
+Cartão de crédito
+</div>
+
+<div class="credit-limit">
+Limite disponível
+<b>R$ 2.150,00</b>
+</div>
+
+</div>
+
+<div class="credit-bar">
+
+<div class="credit-used"></div>
+
+</div>
+
+<div class="credit-details">
+
+<div class="credit-item">
+<span>Fatura atual</span>
+<b>R$ 850,00</b>
+</div>
+
+<div class="credit-item">
+<span>Vencimento</span>
+<b>10 JUL</b>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<!-- AREA PIX -->
+
+<div id="pixPage" class="pix-page">
+
+<div class="pix-header">
+<div class="pix-back" onclick="closePix()">←</div>
+</div>
+
+<h1 class="pix-title">Área Pix</h1>
+
+<p class="pix-subtitle">
+Envie e receba pagamentos a qualquer hora e dia da semana sem pagar nada por isso.
+</p>
+
+
+<div class="pix-section">Enviar</div>
+
+<div class="pix-actions">
+
+<div class="pix-btn" onclick="openTransfer()">
+<div class="pix-icon">⇄</div>
+<span>Transferir</span>
+</div>
+
+<div class="pix-btn" onclick="openCopy()">
+<div class="pix-icon">📋</div>
+<span>Copia e cola</span>
+</div>
+
+<div class="pix-btn" onclick="openQR()">
+<div class="pix-icon">📷</div>
+<span>Ler QR Code</span>
+</div>
+
+</div>
+
+
+<div class="pix-section">Receber</div>
+
+<div class="pix-actions">
+
+<div class="pix-btn">
+<div class="pix-icon">💰</div>
+<span>Cobrar</span>
+</div>
+
+<div class="pix-btn">
+<div class="pix-icon">⬇</div>
+<span>Depositar</span>
+</div>
+
+</div>
+
+
+<div class="pix-card">
+
+<div>
+<div class="pix-card-title">Registrar ou trazer chaves</div>
+<div class="pix-card-desc">
+Registre uma nova chave ou faça portabilidade para o devbank
+</div>
+</div>
+
+<div class="pix-arrow">›</div>
+
+</div>
+
+
+<div class="pix-card">
+
+<div>
+<div class="pix-card-title">Configurar Pix</div>
+<div class="pix-card-desc">
+Gerencie o limite da área de transferência
+</div>
+</div>
+
+<div class="pix-arrow">›</div>
+
+</div>
+
+</div>
+
+
+<!-- SUBPAGINAS PIX -->
+
+<div id="transferPage" class="pix-subpage">
+
+<div class="pix-back" onclick="backPix()">←</div>
+
+<h2>Transferir</h2>
+
+<select id="tipoChave">
+<option>CPF</option>
+<option>CNPJ</option>
+<option>Email</option>
+<option>Telefone</option>
+<option>Chave aleatória</option>
+</select>
+
+<input id="chavePix" placeholder="Digite a chave Pix">
+
+<button onclick="abrirValor()">Continuar</button>
+
+</div>
+
+
+
+<div id="valorPage" class="pix-subpage">
+
+<div class="pix-back" onclick="backPix()">←</div>
+
+<h2>Valor</h2>
+
+<input id="valorPix" placeholder="R$ 0,00">
+
+<button onclick="confirmarPix()">Continuar</button>
+
+</div>
+
+
+
+<div id="confirmPage" class="pix-subpage">
+
+<div class="pix-back" onclick="backPix()">←</div>
+
+<h2>Confirmar Pix</h2>
+
+<p id="confirmChave"></p>
+
+<p id="confirmValor"></p>
+
+<button onclick="enviarPix()">Enviar</button>
+
+</div>
+
+
+
+<div id="copyPage" class="pix-subpage">
+
+<div class="pix-back" onclick="backPix()">←</div>
+
+<h2>Pix Copia e Cola</h2>
+
+<input placeholder="Cole o código Pix">
+
+<button>Continuar</button>
+
+</div>
+
+
+
+<div id="qrPage" class="pix-subpage">
+
+<div class="pix-back" onclick="backPix()">←</div>
+
+<h2>Ler QR Code</h2>
+
+<p>Simulação de leitura de QR Code</p>
+
+</div>
+
+
+
+<nav class="bottom-menu">
+
+<div class="menu-item">
+<img src="">
+</div>
+
+<div class="menu-item">
+<img src="">
+</div>
+
+<div class="menu-item">
+<img src="">
+</div>
+
+</nav>
+
+
+</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
